@@ -1,0 +1,12 @@
+# Binaries
+/diskbloom
+/dist/
+*.exe
+
+# Go
+*.test
+*.out
+coverage.*
+
+# OS
+.DS_Store
