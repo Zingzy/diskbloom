@@ -40,18 +40,6 @@ func NewCanvas(w, h int) *Canvas {
 func (c *Canvas) in(x, y int) bool { return x >= 0 && y >= 0 && x < c.w && y < c.h }
 func (c *Canvas) idx(x, y int) int { return y*c.w + x }
 
-// FillGlyph fills a rectangle with a single glyph in the given foreground,
-// leaving the background transparent. Used for soft shade washes (░▒▓).
-func (c *Canvas) FillGlyph(x, y, w, h int, ch rune, fg string) {
-	for j := y; j < y+h; j++ {
-		for i := x; i < x+w; i++ {
-			if c.in(i, j) {
-				c.cells[c.idx(i, j)] = cell{ch: ch, fg: fg}
-			}
-		}
-	}
-}
-
 // SetText writes s starting at (x,y), preserving each cell's width. It does not
 // wrap; characters past the canvas edge are dropped.
 func (c *Canvas) SetText(x, y int, s, fg, bg string, bold bool) {
