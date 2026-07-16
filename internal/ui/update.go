@@ -92,9 +92,6 @@ func (m Model) onKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		}
 		m.relayout()
 		return m, nil
-	case key.Matches(msg, m.keys.Fill):
-		m.fillMode = m.fillMode.Next()
-		return m, nil
 	case key.Matches(msg, m.keys.Legend):
 		m.showLegend = !m.showLegend
 		m.relayout()

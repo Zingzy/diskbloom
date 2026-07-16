@@ -69,25 +69,6 @@ func snap(r treemap.Rect, w, h int) Tile {
 	return Tile{X: left, Y: top, W: right - left + 1, H: bottom - top + 1}
 }
 
-// FillMode controls whether leaf cells are filled or left as outlines.
-type FillMode int
-
-const (
-	FillOutline FillMode = iota // transparent outlines only
-	FillSolid                   // a faint ░ wash inside leaf cells
-)
-
-// Next toggles the fill mode.
-func (f FillMode) Next() FillMode { return (f + 1) % 2 }
-
-// Label names the mode for the status bar.
-func (f FillMode) Label() string {
-	if f == FillSolid {
-		return "solid"
-	}
-	return "outline"
-}
-
 // Limits for the nested (recursive) treemap.
 const (
 	maxNestDepth = 3  // levels below the top-level tiles to subdivide
@@ -101,7 +82,7 @@ const (
 // dominates a level reads as a mosaic of its files rather than one empty block,
 // the way WizTree does it. Selection outlines and labels are drawn on top of the
 // top-level regions; the tree pane carries the names for the detail inside.
-func DrawTreemap(c *Canvas, tiles []Tile, selected int, th theme.Theme, originX int, mode FillMode, colorOf func(*scan.Node) string, selColor string) {
+func DrawTreemap(c *Canvas, tiles []Tile, selected int, th theme.Theme, originX int, colorOf func(*scan.Node) string, selColor string) {
 	// Heavy region frames first, so they fuse cleanly with each other and with
 	// the (also heavy) tree-pane frame before any thin lines are drawn.
 	for _, t := range tiles {
@@ -113,10 +94,7 @@ func DrawTreemap(c *Canvas, tiles []Tile, selected int, th theme.Theme, originX 
 	// the heavy frame where they meet it, so the mosaic sticks right to the edge.
 	for _, t := range tiles {
 		if len(t.Node.Children) > 0 {
-			drawTreemapNode(c, t.Node, t.X+originX, t.Y, t.W, t.H, 1, mode, th, colorOf)
-		} else if mode == FillSolid && t.W >= 3 && t.H >= 3 {
-			col := dimColor(colorOf(t.Node), shareOfParent(t.Node), th)
-			c.FillGlyph(t.X+originX+1, t.Y+1, t.W-2, t.H-2, '░', blend(th.MutedHex, col, 0.5))
+			drawTreemapNode(c, t.Node, t.X+originX, t.Y, t.W, t.H, 1, th, colorOf)
 		}
 	}
 	// Selected frame on top, in the selection color (white when the treemap is
@@ -131,8 +109,8 @@ func DrawTreemap(c *Canvas, tiles []Tile, selected int, th theme.Theme, originX 
 
 // drawTreemapNode recursively subdivides node into the rectangle [x,y,w,h],
 // outlining each child. Folders big enough recurse (and get a faint frame);
-// everything else is drawn as a leaf cell, optionally filled.
-func drawTreemapNode(c *Canvas, node *scan.Node, x, y, w, h, depth int, mode FillMode, th theme.Theme, colorOf func(*scan.Node) string) {
+// everything else is drawn as a leaf cell.
+func drawTreemapNode(c *Canvas, node *scan.Node, x, y, w, h, depth int, th theme.Theme, colorOf func(*scan.Node) string) {
 	if w < 2 || h < 2 || len(node.Children) == 0 {
 		return
 	}
@@ -155,15 +133,11 @@ func drawTreemapNode(c *Canvas, node *scan.Node, x, y, w, h, depth int, mode Fil
 			continue
 		}
 		if ch.IsDir && len(ch.Children) > 0 && depth < maxNestDepth && sw >= minSubW && sh >= minSubH {
-			drawTreemapNode(c, ch, sx, sy, sw, sh, depth+1, mode, th, colorOf)
+			drawTreemapNode(c, ch, sx, sy, sw, sh, depth+1, th, colorOf)
 			c.DrawRoundedBox(sx, sy, sw, sh, dimColor(theme.FolderNeutral, shareOfParent(ch), th))
 			continue
 		}
-		col := dimColor(colorOf(ch), shareOfParent(ch), th)
-		if mode == FillSolid && sw >= 3 && sh >= 3 {
-			c.FillGlyph(sx+1, sy+1, sw-2, sh-2, '░', blend(th.MutedHex, col, 0.5))
-		}
-		c.DrawRoundedBox(sx, sy, sw, sh, col)
+		c.DrawRoundedBox(sx, sy, sw, sh, dimColor(colorOf(ch), shareOfParent(ch), th))
 	}
 }
 

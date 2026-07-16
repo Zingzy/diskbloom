@@ -112,7 +112,7 @@ func (m Model) treemapCanvas() *render.Canvas {
 		render.DrawMessage(c, originX, mapW, h,
 			fmt.Sprintf("✦ %d items too small to display", m.hidden), m.theme.BorderHex, m.theme.MutedHex)
 	default:
-		render.DrawTreemap(c, m.tiles, m.mapSelIndex(), m.theme, originX, m.fillMode, m.baseColor, m.selColor())
+		render.DrawTreemap(c, m.tiles, m.mapSelIndex(), m.theme, originX, m.baseColor, m.selColor())
 	}
 	return c
 }
@@ -183,7 +183,7 @@ func (m Model) statusHints() string {
 		return strings.Join([]string{
 			hint("hjkl/←↑↓→", "move"), hint("enter", "open"), hint("space", "preview"),
 			hint("⌃x", "delete"), hint("esc", "up"), hint("tab", "focus"),
-			hint("t", "tree"), hint("f", "fill:"+m.fillMode.Label()), hint("m", "map"),
+			hint("t", "tree"), hint("m", "map"),
 			hint("r", "rescan"), hint("?", "less"), hint("q", "quit"),
 		}, d("  ·  "))
 	}

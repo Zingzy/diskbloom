@@ -17,7 +17,6 @@ type keyMap struct {
 	Rescan  key.Binding
 	Tree    key.Binding
 	Focus   key.Binding
-	Fill    key.Binding
 	Legend  key.Binding
 	Help    key.Binding
 	Quit    key.Binding
@@ -36,7 +35,6 @@ func defaultKeys() keyMap {
 		Rescan:  key.NewBinding(key.WithKeys("r"), key.WithHelp("r", "rescan")),
 		Tree:    key.NewBinding(key.WithKeys("t"), key.WithHelp("t", "tree pane")),
 		Focus:   key.NewBinding(key.WithKeys("tab"), key.WithHelp("tab", "focus tree/map")),
-		Fill:    key.NewBinding(key.WithKeys("f"), key.WithHelp("f", "fill style")),
 		Legend:  key.NewBinding(key.WithKeys("m"), key.WithHelp("m", "color map")),
 		Help:    key.NewBinding(key.WithKeys("?"), key.WithHelp("?", "help")),
 		Quit:    key.NewBinding(key.WithKeys("q", "ctrl+c"), key.WithHelp("q", "quit")),

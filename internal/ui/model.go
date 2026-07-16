@@ -54,8 +54,7 @@ type Model struct {
 	keys        keyMap
 	showHelp    bool
 	showTree    bool            // dual-pane tree view alongside the treemap
-	showLegend  bool            // extension color map in the tree pane
-	fillMode    render.FillMode // tile texture: outline / hatch / shade
+	showLegend  bool // extension color map in the tree pane
 	legend      []render.LegendItem
 	extColors   map[string]string                  // extension -> rank-assigned color (global)
 	colorCache  map[*scan.Node]string              // memoized folder colors
