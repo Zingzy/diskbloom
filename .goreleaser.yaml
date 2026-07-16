@@ -1,0 +1,61 @@
+version: 2
+
+project_name: diskbloom
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: .
+    binary: diskbloom
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - formats: [tar.gz]
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+
+# brews (formula) is deprecated in goreleaser in favor of homebrew_casks, but
+# casks are macOS-only and this tap serves Linux too — a formula is deliberate.
+brews:
+  - name: diskbloom
+    repository:
+      owner: Zingzy
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: https://github.com/Zingzy/diskbloom
+    description: "See what's eating your disk — a pastel treemap TUI"
+    license: Apache-2.0
+    install: |
+      bin.install "diskbloom"
+    test: |
+      assert_match "diskbloom", shell_output("#{bin}/diskbloom --version")
+    commit_msg_template: "Brew formula update for {{ .ProjectName }} version {{ .Tag }}"
+
+release:
+  footer: |
+    ---
+
+    **Install:** `brew install Zingzy/tap/diskbloom` · **Full changelog:** [`{{ .PreviousTag }}...{{ .Tag }}`](https://github.com/Zingzy/diskbloom/compare/{{ .PreviousTag }}...{{ .Tag }})
