@@ -17,7 +17,9 @@ func TestPaletteDistinct(t *testing.T) {
 }
 
 func TestPaletteStable(t *testing.T) {
-	if PaletteColor(3) != PaletteColor(3) {
-		t.Error("PaletteColor should be stable for the same rank")
+	first := PaletteColor(3)
+	second := PaletteColor(3)
+	if first != second {
+		t.Errorf("PaletteColor should be stable for the same rank: %s != %s", first, second)
 	}
 }
