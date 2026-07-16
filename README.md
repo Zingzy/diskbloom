@@ -2,7 +2,7 @@
 
 # ✿ diskbloom
 
-### see what's eating your disk — in bloom
+### see what's eating your disk, in bloom
 
 *A pastel, WizTree-style treemap disk visualizer that lives in your terminal.*
 
@@ -19,14 +19,14 @@
 
 ## Features
 
-- 🌸 **Pastel treemap** — every file type gets its own hue, ranked by size so the types *you* have are the most distinct
-- 🪆 **Nested mosaic** — regions are recursively subdivided (WizTree-style), so a big folder reads as a map of its contents, not an empty box
-- ⚡ **Fast concurrent scanning** — bounded-parallel walker measuring real on-disk allocation, with hardlink dedup so shared data counts once
-- 🌳 **Dual-pane tree view** — a WizTree-style tree with size bars alongside the map, plus an extension color legend
-- 🗑️ **Safe delete** — <kbd>ctrl+x</kbd> sends to Trash by default; permanent delete always requires typing it out
-- 👀 **Quick Look & open** — <kbd>space</kbd> previews (macOS), <kbd>enter</kbd> opens files in their default app
-- 🖱️ **Mouse included** — click to select, click again to open; scroll either pane
-- 🪶 **Single static binary** — Go all the way down, no dependencies
+- 🌸 **Pastel treemap**: every file type gets its own hue, ranked by size so the types *you* have are the most distinct
+- 🪆 **Nested mosaic**: regions are recursively subdivided (WizTree-style), so a big folder reads as a map of its contents, not an empty box
+- ⚡ **Fast concurrent scanning**: bounded-parallel walker measuring real on-disk allocation, with hardlink dedup so shared data counts once
+- 🌳 **Dual-pane tree view**: a WizTree-style tree with size bars alongside the map, plus an extension color legend
+- 🗑️ **Safe delete**: <kbd>ctrl+x</kbd> sends to Trash by default; permanent delete always requires typing it out
+- 👀 **Quick Look & open**: <kbd>space</kbd> previews (macOS), <kbd>enter</kbd> opens files in their default app
+- 🖱️ **Mouse included**: click to select, click again to open; scroll either pane
+- 🪶 **Single static binary**: Go all the way down, no dependencies
 
 ## Installation
 
@@ -73,10 +73,10 @@ diskbloom ~/Movies   # scan a specific path
 
 Reading the map:
 
-- **Area is size on disk** — a tile twice as big takes twice the space (allocated blocks, like WizTree, so it matches what deleting actually frees)
-- **Color is file type** — the legend (bottom-left) maps extensions to hues; folders take the color of their dominant content
-- **Nesting is structure** — the mosaic inside a region is that folder's contents, three levels deep
-- **Brightness is share** — bigger slices of the parent glow brighter, so the heavy stuff pops
+- **Area is size on disk**: a tile twice as big takes twice the space (allocated blocks, like WizTree, so it matches what deleting actually frees)
+- **Color is file type**: the legend (bottom-left) maps extensions to hues; folders take the color of their dominant content
+- **Nesting is structure**: the mosaic inside a region is that folder's contents, three levels deep
+- **Brightness is share**: bigger slices of the parent glow brighter, so the heavy stuff pops
 
 ## Keybindings
 
@@ -88,7 +88,7 @@ Press <kbd>?</kbd> inside diskbloom for the full list.
 | <kbd>enter</kbd> | Drill into a folder · open a file |
 | <kbd>esc</kbd> / <kbd>backspace</kbd> | Go up a level |
 | <kbd>space</kbd> | Quick Look preview (macOS) |
-| <kbd>ctrl+x</kbd> | Delete — <kbd>enter</kbd> Trash · <kbd>shift+enter</kbd> permanent |
+| <kbd>ctrl+x</kbd> | Delete: <kbd>enter</kbd> Trash · <kbd>shift+enter</kbd> permanent |
 | <kbd>tab</kbd> | Switch focus between treemap and tree pane |
 | <kbd>t</kbd> | Toggle the tree pane |
 | <kbd>m</kbd> | Toggle the extension color map |
@@ -109,12 +109,12 @@ palette spreads itself out (`internal/theme`). Glued together with
 
 ## Alternatives
 
-- [WizTree](https://diskanalyzer.com/) (Windows GUI) — the inspiration for the nested treemap and color map
-- [diskonaut](https://github.com/imsnif/diskonaut) (Rust) — terminal treemap whose spatial navigation this follows
-- [gdu](https://github.com/dundee/gdu) (Go) — ncdu-style list, the reference fast scanner
-- [dust](https://github.com/bootandy/dust) (Rust) — du with a bar chart
-- [dua-cli](https://github.com/Byron/dua-cli) (Rust) — interactive list-based analyzer
-- [ncdu](https://dev.yorhel.nl/ncdu) (C/Zig) — the classic
+- [WizTree](https://diskanalyzer.com/) (Windows GUI), the inspiration for the nested treemap and color map
+- [diskonaut](https://github.com/imsnif/diskonaut) (Rust), terminal treemap whose spatial navigation this follows
+- [gdu](https://github.com/dundee/gdu) (Go), ncdu-style list and the reference fast scanner
+- [dust](https://github.com/bootandy/dust) (Rust), du with a bar chart
+- [dua-cli](https://github.com/Byron/dua-cli) (Rust), interactive list-based analyzer
+- [ncdu](https://dev.yorhel.nl/ncdu) (C/Zig), the classic
 
 ## Roadmap
 
@@ -143,9 +143,9 @@ Built with 🌸 and [Bubble Tea](https://github.com/charmbracelet/bubbletea) ·
 </div>
 
 <h6 align="center">
-✿
+<img src="https://avatars.githubusercontent.com/u/90309290?v=4" height=30 title="zingzy Copyright">
 <br>
-© diskbloom . 2026
+© zingzy . 2026
 
 All Rights Reserved</h6>
 

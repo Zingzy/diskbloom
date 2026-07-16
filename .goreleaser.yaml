@@ -37,7 +37,7 @@ changelog:
       - "^ci:"
 
 # brews (formula) is deprecated in goreleaser in favor of homebrew_casks, but
-# casks are macOS-only and this tap serves Linux too — a formula is deliberate.
+# casks are macOS-only and this tap serves Linux too, so a formula is deliberate.
 brews:
   - name: diskbloom
     repository:
@@ -46,7 +46,7 @@ brews:
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     directory: Formula
     homepage: https://github.com/Zingzy/diskbloom
-    description: "See what's eating your disk — a pastel treemap TUI"
+    description: "Pastel treemap TUI that shows what's eating your disk"
     license: Apache-2.0
     install: |
       bin.install "diskbloom"
