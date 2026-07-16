@@ -1,109 +1,154 @@
+<div align="center">
+
 # ✿ diskbloom
 
-A fast, pastel **disk-space visualizer for your terminal** — a WizTree-style
-treemap that renders right in your shell. Point it at a directory and it draws a
-colored block map of what's eating your space, sized by file, colored by type,
-navigable by keyboard or mouse.
+### see what's eating your disk — in bloom
 
+*A pastel, WizTree-style treemap disk visualizer that lives in your terminal.*
+
+[![Latest Release](https://img.shields.io/github/v/release/Zingzy/diskbloom?color=f2a7c3)](https://github.com/Zingzy/diskbloom/releases)
+[![CI](https://github.com/Zingzy/diskbloom/actions/workflows/ci.yml/badge.svg)](https://github.com/Zingzy/diskbloom/actions/workflows/ci.yml)
+[![Go Report Card](https://goreportcard.com/badge/github.com/Zingzy/diskbloom)](https://goreportcard.com/report/github.com/Zingzy/diskbloom)
+[![License](https://img.shields.io/badge/license-Apache--2.0-b7bdf8)](LICENSE)
+
+<img src="assets/demo.gif" width="900" alt="diskbloom scanning a directory, drilling three levels deep, and climbing back out">
+
+*Theme: Catppuccin Mocha · Font: JetBrains Mono · Recorded with [VHS](https://github.com/charmbracelet/vhs)*
+
+</div>
+
+## Features
+
+- 🌸 **Pastel treemap** — every file type gets its own hue, ranked by size so the types *you* have are the most distinct
+- 🪆 **Nested mosaic** — regions are recursively subdivided (WizTree-style), so a big folder reads as a map of its contents, not an empty box
+- ⚡ **Fast concurrent scanning** — bounded-parallel walker measuring real on-disk allocation, with hardlink dedup so shared data counts once
+- 🌳 **Dual-pane tree view** — a WizTree-style tree with size bars alongside the map, plus an extension color legend
+- 🗑️ **Safe delete** — <kbd>ctrl+x</kbd> sends to Trash by default; permanent delete always requires typing it out
+- 👀 **Quick Look & open** — <kbd>space</kbd> previews (macOS), <kbd>enter</kbd> opens files in their default app
+- 🖱️ **Mouse included** — click to select, click again to open; scroll either pane
+- 🪶 **Single static binary** — Go all the way down, no dependencies
+
+## Installation
+
+> diskbloom supports **macOS and Linux**. A truecolor terminal is recommended for the full palette.
+
+### Homebrew (recommended)
+
+```sh
+brew install Zingzy/tap/diskbloom
 ```
-✿ diskbloom                                                  40.8 MB · 12 files
-~/demo
-╭───────────────────────────────┬──────────────────────────────────╮
-│                               │                                  │
-│                               │           node_modules/          │
-│                               │           15.9 MB · 38%          │
-│            Videos/            │                                  │
-│         18.0 MB · 44%         ├──────────────────────┬───────────┤
-│                               │     dataset.zip      │ photo.png │
-│                               │     5.1 MB · 12%     │ 1.8MB · 4%│
-╰───────────────────────────────┴──────────────────────┴───────────╯
-←↑↓→ move · enter open · esc up · ? help · q quit        Videos/  18.0 MB
+
+### Go
+
+```sh
+go install github.com/Zingzy/diskbloom@latest
 ```
 
-## Install & run
+### Binaries
 
-```bash
+Prebuilt binaries for macOS (arm64/amd64) and Linux (amd64/arm64) are on the
+[releases page](https://github.com/Zingzy/diskbloom/releases).
+
+<details>
+<summary>Build from source</summary>
+
+Requires Go 1.26+.
+
+```sh
+git clone https://github.com/Zingzy/diskbloom
+cd diskbloom
 go build -o diskbloom .
-./diskbloom            # scan the current directory
-./diskbloom ~/Movies   # scan a specific path
 ```
 
-Requires Go 1.24+. A truecolor terminal is recommended for the full palette.
+</details>
 
-## Controls
+## Usage
+
+```sh
+diskbloom            # scan the current directory
+diskbloom ~/Movies   # scan a specific path
+```
+
+<img src="assets/drill.png" width="900" alt="diskbloom inside node_modules: the tree pane lists folders with size bars, the treemap shows nested colored regions">
+
+Reading the map:
+
+- **Area is size on disk** — a tile twice as big takes twice the space (allocated blocks, like WizTree, so it matches what deleting actually frees)
+- **Color is file type** — the legend (bottom-left) maps extensions to hues; folders take the color of their dominant content
+- **Nesting is structure** — the mosaic inside a region is that folder's contents, three levels deep
+- **Brightness is share** — bigger slices of the parent glow brighter, so the heavy stuff pops
+
+## Keybindings
+
+Press <kbd>?</kbd> inside diskbloom for the full list.
 
 | Key | Action |
 | --- | --- |
-| `←↑↓→` / `hjkl` | move between regions (spatial — picks the neighbor with the most shared edge) |
-| `enter` | open — drill into a folder, or launch a file in its default app |
-| `space` | Quick Look preview the selected item (macOS) |
-| `ctrl+x` | delete dialog — type `delete`, then `enter` = Trash · `shift+enter` = permanent |
-| `esc` / `backspace` | go up a level |
-| `tab` | move focus between the treemap and the tree pane |
-| `→` / `←` | (tree focus) expand / collapse a folder |
-| `t` | toggle the WizTree-style tree pane |
-| `m` | toggle the extension color map (legend) |
-| `r` | rescan |
-| `?` | toggle expanded help |
-| `q` / `ctrl+c` | quit |
-| mouse | click a region to select; click again to open |
+| <kbd>←↑↓→</kbd> / <kbd>hjkl</kbd> | Move spatially between regions |
+| <kbd>enter</kbd> | Drill into a folder · open a file |
+| <kbd>esc</kbd> / <kbd>backspace</kbd> | Go up a level |
+| <kbd>space</kbd> | Quick Look preview (macOS) |
+| <kbd>ctrl+x</kbd> | Delete — <kbd>enter</kbd> Trash · <kbd>shift+enter</kbd> permanent |
+| <kbd>tab</kbd> | Switch focus between treemap and tree pane |
+| <kbd>t</kbd> | Toggle the tree pane |
+| <kbd>m</kbd> | Toggle the extension color map |
+| <kbd>r</kbd> | Rescan |
+| <kbd>q</kbd> / <kbd>ctrl+c</kbd> | Quit |
 
 ## How it works
 
-Three independent concerns, three packages:
+A concurrent `os.ReadDir` walker measures on-disk allocation and dedups
+hardlinks by `{dev, ino}` (`internal/scan`); the
+[squarified treemap algorithm](https://www.win.tue.nl/~vanwijk/stm.pdf) with
+cell-aspect correction keeps tiles visually square despite terminal cells being
+~2× taller than wide (`internal/treemap`); a renderer fuses adjacent rounded
+borders into single lines and recursively subdivides regions
+(`internal/render`); per-extension hues are stepped by the golden angle so the
+palette spreads itself out (`internal/theme`). Glued together with
+[Bubble Tea v2](https://charm.land).
 
-- **`internal/scan`** — the speed core. A concurrent `os.ReadDir` walker with
-  bounded parallelism (`2×GOMAXPROCS`), using directory-entry types to avoid
-  stat-ing folders, reading each file's **on-disk allocation** (`blocks × 512`,
-  what WizTree calls "Allocated"), and de-duplicating hard links by `{dev, ino}`
-  so shared data is counted once. This lands in the same performance tier as
-  [`gdu`](https://github.com/dundee/gdu)/[`diskus`](https://github.com/sharkdp/diskus)
-  — roughly an order of magnitude faster than `du`. The `Scanner` interface
-  leaves room for a macOS `getattrlistbulk` fast path (see Roadmap).
+## Alternatives
 
-- **`internal/treemap`** — pure geometry: the
-  [squarified treemap algorithm](https://www.win.tue.nl/~vanwijk/stm.pdf)
-  (Bruls, Huizing & van Wijk). Includes **cell-aspect correction** so blocks
-  look square on screen instead of as tall slivers (terminal cells are ~2× taller
-  than wide). Fully unit-tested.
-
-- **`internal/render`** — turns rectangles into styled cells. The treemap is
-  **recursive** (WizTree-style): each region is subdivided to show its contents,
-  so a folder that dominates a level reads as a mosaic of its files rather than
-  one empty block. **Fused rounded borders** (adjacent regions share a boundary
-  line via a bitmask box-merge → `┼ ┤ ┬` junctions, not doubled lines), top-
-  anchored region titles, and a WizTree-style **extension color map**.
-
-- **`internal/theme`** — the palette plus per-extension colors: file types are
-  ranked by total size and assigned hues stepped by the golden angle, so the
-  types you actually have are the most distinct. Folders take the color of their
-  dominant content; brightness scales with size for contrast.
-
-The `internal/ui` package is the [Bubble Tea v2](https://charm.land) app
-(`charm.land/{bubbletea,bubbles,lipgloss}/v2`) gluing them together.
-
-## Prior art / credit
-
-- **[WizTree](https://diskanalyzer.com/)** — the Windows tool this emulates.
-- **[diskonaut](https://github.com/imsnif/diskonaut)** — the closest prior art
-  for a terminal treemap; its spatial navigation and border-merge ideas inspired
-  this.
-- **[gdu](https://github.com/dundee/gdu)** — the reference fast Go scanner.
-
-## Done
-
-- [x] WizTree-style nested (recursive) treemap
-- [x] per-extension color map / legend, rank-assigned for distinctness
-- [x] folders colored by dominant content
-- [x] dual-pane tree view with size bars
-- [x] Quick Look preview (`space`) + open in default app (`enter`)
-- [x] delete to Trash / permanent, with tiered type-to-confirm
-- [x] expandable tree pane with focus toggle (`tab`) + per-folder expand/collapse
+- [WizTree](https://diskanalyzer.com/) (Windows GUI) — the inspiration for the nested treemap and color map
+- [diskonaut](https://github.com/imsnif/diskonaut) (Rust) — terminal treemap whose spatial navigation this follows
+- [gdu](https://github.com/dundee/gdu) (Go) — ncdu-style list, the reference fast scanner
+- [dust](https://github.com/bootandy/dust) (Rust) — du with a bar chart
+- [dua-cli](https://github.com/Byron/dua-cli) (Rust) — interactive list-based analyzer
+- [ncdu](https://dev.yorhel.nl/ncdu) (C/Zig) — the classic
 
 ## Roadmap
 
-- [ ] macOS `getattrlistbulk` fast path (the last ~5× — batches name+size+type
-      per syscall, like [`dumac`](https://github.com/healeycodes/dumac))
+- [ ] macOS `getattrlistbulk` fast path (batches name+size+type per syscall)
 - [ ] live-updating treemap that grows while scanning
 - [ ] aggregated "small files" tile + zoom, instead of hiding tiny entries
 - [ ] half-block (`▀`) rendering mode for double-resolution density
+
+## Contributing
+
+Issues and pull requests are welcome! To report a bug, simply
+[open a new issue](https://github.com/Zingzy/diskbloom/issues/new).
+
+## License
+
+[Apache-2.0](LICENSE)
+
+---
+
+<div align="center">
+
+Built with 🌸 and [Bubble Tea](https://github.com/charmbracelet/bubbletea) ·
+[Lip Gloss](https://github.com/charmbracelet/lipgloss) ·
+[VHS](https://github.com/charmbracelet/vhs)
+
+</div>
+
+<h6 align="center">
+✿
+<br>
+© diskbloom . 2026
+
+All Rights Reserved</h6>
+
+<p align="center">
+ <a href="https://github.com/Zingzy/diskbloom/blob/main/LICENSE"><img src="https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=APACHE-2.0&logoColor=d9e0ee&colorA=363a4f&colorB=b7bdf8"/></a>
+</p>
