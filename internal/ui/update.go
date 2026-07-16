@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"diskbloom/internal/render"
-	"diskbloom/internal/scan"
+	"github.com/Zingzy/diskbloom/internal/render"
+	"github.com/Zingzy/diskbloom/internal/scan"
 
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"

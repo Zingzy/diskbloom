@@ -1,4 +1,4 @@
-module diskbloom
+module github.com/Zingzy/diskbloom
 
 go 1.26.2
 

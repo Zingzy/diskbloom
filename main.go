@@ -13,7 +13,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"diskbloom/internal/ui"
+	"github.com/Zingzy/diskbloom/internal/ui"
 
 	tea "charm.land/bubbletea/v2"
 )
@@ -21,6 +21,11 @@ import (
 func main() {
 	root := "."
 	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "-v", "--version", "version":
+			fmt.Println("diskbloom", version)
+			return
+		}
 		root = os.Args[1]
 	}
 	if abs, err := filepath.Abs(root); err == nil {

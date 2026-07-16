@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"diskbloom/internal/scan"
-	"diskbloom/internal/theme"
+	"github.com/Zingzy/diskbloom/internal/scan"
+	"github.com/Zingzy/diskbloom/internal/theme"
 )
 
 // treeRow is one flattened line of the tree pane.

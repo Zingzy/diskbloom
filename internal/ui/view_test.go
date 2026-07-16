@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"diskbloom/internal/scan"
+	"github.com/Zingzy/diskbloom/internal/scan"
 )
 
 var ansi = regexp.MustCompile(`\x1b\[[0-9;]*m`)

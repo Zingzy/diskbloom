@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"diskbloom/internal/scan"
+	"github.com/Zingzy/diskbloom/internal/scan"
 )
 
 func TestConfirmTiers(t *testing.T) {

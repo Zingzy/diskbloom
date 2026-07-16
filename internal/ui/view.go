@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"diskbloom/internal/render"
-	"diskbloom/internal/theme"
+	"github.com/Zingzy/diskbloom/internal/render"
+	"github.com/Zingzy/diskbloom/internal/theme"
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
@@ -229,8 +229,8 @@ func (m Model) boxSized(w, h int, content string) string {
 		return strings.Repeat("\n", max(h-1, 0))
 	}
 	return lipgloss.NewStyle().
-		Width(w - 2).
-		Height(h - 2).
+		Width(w-2).
+		Height(h-2).
 		Align(lipgloss.Center, lipgloss.Center).
 		Border(lipgloss.RoundedBorder()).
 		BorderForeground(lipgloss.Color(m.theme.BorderHex)).

@@ -13,21 +13,21 @@ const (
 )
 
 var maskToRune = map[int]rune{
-	dirUp | dirDown:                     '│',
-	dirLeft | dirRight:                  '─',
-	dirDown | dirRight:                  '╭',
-	dirDown | dirLeft:                   '╮',
-	dirUp | dirRight:                    '╰',
-	dirUp | dirLeft:                     '╯',
-	dirUp | dirDown | dirRight:          '├',
-	dirUp | dirDown | dirLeft:           '┤',
-	dirDown | dirLeft | dirRight:        '┬',
-	dirUp | dirLeft | dirRight:          '┴',
+	dirUp | dirDown:                      '│',
+	dirLeft | dirRight:                   '─',
+	dirDown | dirRight:                   '╭',
+	dirDown | dirLeft:                    '╮',
+	dirUp | dirRight:                     '╰',
+	dirUp | dirLeft:                      '╯',
+	dirUp | dirDown | dirRight:           '├',
+	dirUp | dirDown | dirLeft:            '┤',
+	dirDown | dirLeft | dirRight:         '┬',
+	dirUp | dirLeft | dirRight:           '┴',
 	dirUp | dirDown | dirLeft | dirRight: '┼',
-	dirUp:                               '╵',
-	dirDown:                             '╷',
-	dirLeft:                             '╴',
-	dirRight:                            '╶',
+	dirUp:                                '╵',
+	dirDown:                              '╷',
+	dirLeft:                              '╴',
+	dirRight:                             '╶',
 }
 
 var runeToMask = invertRuneMap(maskToRune)

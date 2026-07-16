@@ -7,9 +7,9 @@ package ui
 import (
 	"context"
 
-	"diskbloom/internal/render"
-	"diskbloom/internal/scan"
-	"diskbloom/internal/theme"
+	"github.com/Zingzy/diskbloom/internal/render"
+	"github.com/Zingzy/diskbloom/internal/scan"
+	"github.com/Zingzy/diskbloom/internal/theme"
 
 	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
@@ -53,7 +53,7 @@ type Model struct {
 	theme       theme.Theme
 	keys        keyMap
 	showHelp    bool
-	showTree    bool            // dual-pane tree view alongside the treemap
+	showTree    bool // dual-pane tree view alongside the treemap
 	showLegend  bool // extension color map in the tree pane
 	legend      []render.LegendItem
 	extColors   map[string]string                  // extension -> rank-assigned color (global)

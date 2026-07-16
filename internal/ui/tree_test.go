@@ -3,7 +3,7 @@ package ui
 import (
 	"testing"
 
-	"diskbloom/internal/render"
+	"github.com/Zingzy/diskbloom/internal/render"
 )
 
 func readyModel(t *testing.T) Model {

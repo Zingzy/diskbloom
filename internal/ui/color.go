@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"diskbloom/internal/scan"
-	"diskbloom/internal/theme"
+	"github.com/Zingzy/diskbloom/internal/scan"
+	"github.com/Zingzy/diskbloom/internal/theme"
 )
 
 // baseColor returns a node's display hue: files by their own extension, folders

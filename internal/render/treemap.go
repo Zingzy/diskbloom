@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"math"
 
-	"diskbloom/internal/scan"
-	"diskbloom/internal/theme"
-	"diskbloom/internal/treemap"
+	"github.com/Zingzy/diskbloom/internal/scan"
+	"github.com/Zingzy/diskbloom/internal/theme"
+	"github.com/Zingzy/diskbloom/internal/treemap"
 
 	"github.com/mattn/go-runewidth"
 )
@@ -23,10 +23,10 @@ const (
 
 // Tile binds a scanned node to its integer position in the treemap.
 type Tile struct {
-	Node    *scan.Node
-	Index   int // index into the source children slice
-	X, Y    int
-	W, H    int
+	Node  *scan.Node
+	Index int // index into the source children slice
+	X, Y  int
+	W, H  int
 }
 
 // Layout squarifies children into integer tiles filling a w×h area. Tiles too

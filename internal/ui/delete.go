@@ -9,7 +9,7 @@ import (
 	"runtime"
 	"strings"
 
-	"diskbloom/internal/scan"
+	"github.com/Zingzy/diskbloom/internal/scan"
 
 	tea "charm.land/bubbletea/v2"
 )

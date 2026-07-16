@@ -1,8 +1,8 @@
 package ui
 
 import (
-	"diskbloom/internal/render"
-	"diskbloom/internal/scan"
+	"github.com/Zingzy/diskbloom/internal/render"
+	"github.com/Zingzy/diskbloom/internal/scan"
 
 	tea "charm.land/bubbletea/v2"
 )
