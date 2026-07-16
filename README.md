@@ -43,7 +43,6 @@ Requires Go 1.24+. A truecolor terminal is recommended for the full palette.
 | `→` / `←` | (tree focus) expand / collapse a folder |
 | `t` | toggle the WizTree-style tree pane |
 | `m` | toggle the extension color map (legend) |
-| `f` | toggle fill style (outline / solid) |
 | `r` | rescan |
 | `?` | toggle expanded help |
 | `q` / `ctrl+c` | quit |
