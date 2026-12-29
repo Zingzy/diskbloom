@@ -71,3 +71,38 @@ func names(ns []*Node) []string {
 	}
 	return out
 }
+
+func TestScanSymlinkedRoot(t *testing.T) {
+	base := t.TempDir()
+	realDir := filepath.Join(base, "real")
+	if err := os.MkdirAll(filepath.Join(realDir, "sub"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	write(t, filepath.Join(realDir, "blob.bin"), 2048)
+	write(t, filepath.Join(realDir, "sub", "nested.bin"), 1024)
+
+	// A child symlink pointing back to realDir must not be followed (no loop / double-count).
+	if err := os.Symlink(realDir, filepath.Join(realDir, "loop")); err != nil {
+		t.Fatal(err)
+	}
+
+	link := filepath.Join(base, "link")
+	if err := os.Symlink(realDir, link); err != nil {
+		t.Fatal(err)
+	}
+
+	tree, err := New(Options{Root: link}).Scan(context.Background())
+	if err != nil {
+		t.Fatalf("scan symlinked root: %v", err)
+	}
+	if !tree.IsDir {
+		t.Fatalf("symlinked root should be scanned as a directory, got %+v", tree)
+	}
+	// 2 regular files + 1 child symlink leaf ("loop") = 3 items, and logical size >= 3072.
+	if tree.Items != 3 {
+		t.Errorf("root items = %d, want 3 (2 files + 1 unfollowed child symlink)", tree.Items)
+	}
+	if tree.Size < 3072 {
+		t.Errorf("root logical size = %d, want >= 3072", tree.Size)
+	}
+}

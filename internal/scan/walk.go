@@ -49,6 +49,9 @@ func (s *generic) Progress() Progress {
 
 func (s *generic) Scan(ctx context.Context) (*Node, error) {
 	root := filepath.Clean(s.opts.Root)
+	if resolved, err := filepath.EvalSymlinks(root); err == nil {
+		root = resolved
+	}
 	info, err := os.Lstat(root)
 	if err != nil {
 		return nil, err
